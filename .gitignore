@@ -87,6 +87,15 @@ APP_LOG_DIR_IS_UNDEFINED/
 .merge_file*
 yarn.lock
 *.lock
+/node_modules/**
+**/node_modules/**
+.pnp.*
+**/.yarn/*
+!/.yarn/releases
+!/.yarn/patches
+!/.yarn/plugins
+!/yarn.lock
+/.yarn-global/
 
 # Ignore Gradle project-specific cache directory
 .gradle

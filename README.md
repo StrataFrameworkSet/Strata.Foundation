@@ -312,6 +312,8 @@ cd Strata.Foundation
 
 ### Development Setup
 
+The TypeScript build uses Yarn 4.19.0 with Plug'n'Play. The Yarn binary is committed (`.yarn/releases`, selected by `yarnPath` in `.yarnrc.yml`), so a globally installed Yarn 1 or Corepack hands off to it; no global Yarn 4 install is needed. Yarn 4 reads the registry from `npmRegistryServer` in `~/.yarnrc.yml` (`yarn config set -H npmRegistryServer https://registry.npmjs.org/`). Each component is its own Yarn project; the root scripts create its `yarn.lock` and install it before running its scripts, and `build-init` refreshes the `strata.*` dist-tags with `yarn up -R "strata.*"`, which never rewrites `package.json`. Never use `yarn add`, `yarn upgrade` or plain `yarn up` on `strata.*` packages: they replace the dist-tags with version numbers.
+
 ```bash
 # Initialize development environment
 yarn dev-init
@@ -319,7 +321,7 @@ yarn dev-init
 # Clean build artifacts
 yarn clean
 
-# Deep clean (including node_modules)
+# Deep clean (including each component's install and lockfile)
 yarn deep-clean
 
 # Build and test
