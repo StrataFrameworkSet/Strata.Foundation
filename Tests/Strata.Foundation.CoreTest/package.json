@@ -7,7 +7,7 @@
   "types": "build/dist/index.d.ts",
   "scripts": {
     "clean": "del-cli -f build/dist",
-    "deep-clean": "yarn run clean && del-cli -f node_modules && del-cli -f yarn.lock",
+    "deep-clean": "yarn run clean && del-cli -f node_modules yarn.lock .pnp.cjs .pnp.loader.mjs .yarn",
     "build": "yarn install && tsc",
     "test": "yarn run build && jest"
   },
@@ -44,6 +44,10 @@
     ]
   },
   "devDependencies": {
+    "@babel/core": "^7.22.5",
+    "@types/node": "^20.5.1",
+    "babel-jest": "^29.7.0",
+    "jest-util": "^29.7.0",
     "shx": "^0.3.4"
   }
 }
